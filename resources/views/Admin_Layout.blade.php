@@ -79,9 +79,9 @@
                 <li><a href="{{ route('admin.dashboard') }}" class="menu-item {{ request()->routeIs('admin.dashboard') ? 'aktif' : '' }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif><i class="bi bi-grid" aria-hidden="true"></i>Dashboard</a></li>
                 <li><a href="{{ route('admin.kamar') }}" class="menu-item {{ request()->routeIs('admin.kamar*') ? 'aktif' : '' }}" @if(request()->routeIs('admin.kamar*')) aria-current="page" @endif><i class="bi bi-door-closed" aria-hidden="true"></i>Kamar</a></li>
                 <li><a href="{{ route('admin.penghuni') }}" class="menu-item {{ request()->routeIs('admin.penghuni*') ? 'aktif' : '' }}" @if(request()->routeIs('admin.penghuni*')) aria-current="page" @endif><i class="bi bi-people" aria-hidden="true"></i>Penghuni</a></li>
-                @foreach ([['key','Penyewaan'], ['receipt','Tagihan'], ['bar-chart','Laporan']] as [$ikon, $nama])
-                    <li><span class="menu-item" aria-disabled="true"><i class="bi bi-{{ $ikon }}" aria-hidden="true"></i>{{ $nama }}<small class="ms-auto badge text-bg-secondary">Segera</small></span></li>
-                @endforeach
+                <li><a href="{{ route('admin.penyewaan') }}" class="menu-item {{ request()->routeIs('admin.penyewaan*') ? 'aktif' : '' }}" @if(request()->routeIs('admin.penyewaan*')) aria-current="page" @endif><i class="bi bi-key" aria-hidden="true"></i>Penyewaan</a></li>
+                <li><a href="{{ route('admin.tagihan') }}" class="menu-item {{ request()->routeIs('admin.tagihan*') ? 'aktif' : '' }}" @if(request()->routeIs('admin.tagihan*')) aria-current="page" @endif><i class="bi bi-receipt" aria-hidden="true"></i>Tagihan</a></li>
+                <li><a href="{{ route('admin.laporan') }}" class="menu-item {{ request()->routeIs('admin.laporan*') ? 'aktif' : '' }}" @if(request()->routeIs('admin.laporan*')) aria-current="page" @endif><i class="bi bi-bar-chart" aria-hidden="true"></i>Laporan</a></li>
             </ul>
             <div class="mt-auto d-grid gap-1">
                 <button type="button" class="menu-item" data-bs-toggle="modal" data-bs-target="#modalBantuan"><i class="bi bi-question-circle" aria-hidden="true"></i>Bantuan</button>
@@ -99,14 +99,14 @@
                 <label for="cari" class="visually-hidden">Cari menu atau bantuan</label>
                 <input type="search" class="form-control" id="cari" list="pilihanCari" placeholder="Cari menu… (tekan /)" autocomplete="off">
                 <datalist id="pilihanCari">
-                    <option value="Dashboard"><option value="Kamar"><option value="Penghuni"><option value="Aksesibilitas"><option value="Bantuan"><option value="Keluar">
+                    <option value="Dashboard"><option value="Kamar"><option value="Penghuni"><option value="Penyewaan"><option value="Tagihan"><option value="Laporan"><option value="Aksesibilitas"><option value="Bantuan"><option value="Keluar">
                 </datalist>
             </form>
             <button type="button" class="btn btn-kost ms-auto" data-bs-toggle="offcanvas" data-bs-target="#panelAkses" aria-controls="panelAkses">
                 <i class="bi bi-universal-access-circle me-1" aria-hidden="true"></i>Aksesibilitas
             </button>
             <div class="text-end d-none d-md-block ms-2">
-                <div class="fw-semibold lh-sm">{{ $admin->nama }}</div>
+                <div class="fw-semibold lh-sm">{{ Auth::user()->nama ?? $admin->nama ?? 'Admin' }}</div>
                 <small class="text-secondary">Admin</small>
             </div>
         </header>
@@ -145,7 +145,7 @@
             <div class="modal-header"><h2 class="modal-title h5" id="judulBantuan">Bantuan</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
             <div class="modal-body">
                 <p><kbd>/</kbd> cari menu<br><kbd>?</kbd> buka bantuan<br><kbd>Alt</kbd> + <kbd>A</kbd> pengaturan aksesibilitas<br><kbd>Esc</kbd> tutup jendela<br><kbd>Tab</kbd> pindah antar tombol</p>
-                <p class="mb-0">Menu berlabel <strong>Segera</strong> masih dalam pengerjaan.</p>
+                <p class="mb-0">Semua menu admin kini sudah aktif dan siap digunakan.</p>
             </div>
         </div></div>
     </div>
@@ -212,12 +212,15 @@
                 dashboard: () => location.href = @json(route('admin.dashboard')),
                 kamar: () => location.href = @json(route('admin.kamar')),
                 penghuni: () => location.href = @json(route('admin.penghuni')),
+                penyewaan: () => location.href = @json(route('admin.penyewaan')),
+                tagihan: () => location.href = @json(route('admin.tagihan')),
+                laporan: () => location.href = @json(route('admin.laporan')),
                 aksesibilitas: () => panel().show(),
                 bantuan: () => bantuan().show(),
                 keluar: () => bootstrap.Modal.getOrCreateInstance($('modalKeluar')).show(),
             };
             const cocok = q && Object.keys(aksi).find(k => k.startsWith(q));
-            cocok ? aksi[cocok]() : beritahu('Menu tidak ditemukan. Coba: Dashboard, Kamar, Penghuni, Aksesibilitas, Bantuan, atau Keluar.');
+            cocok ? aksi[cocok]() : beritahu('Menu tidak ditemukan. Coba: Dashboard, Kamar, Penghuni, Penyewaan, Tagihan, Laporan, Aksesibilitas, Bantuan, atau Keluar.');
         });
 
         // Pintasan keyboard

@@ -6,6 +6,9 @@ use App\Http\Controllers\KamarController;
 use App\Http\Controllers\PenghuniController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PenyewaanController;
+use App\Http\Controllers\TagihanController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -47,6 +50,23 @@ Route::middleware('auth')->group(function () {
         Route::patch('/{id}/status', 'status')->whereNumber('id')->name('admin.penghuni.status');
         Route::delete('/{id}', 'destroy')->whereNumber('id')->name('admin.penghuni.hapus');
     });
+
+    Route::controller(PenyewaanController::class)->prefix('admin/penyewaan')->group(function () {
+        Route::get('/', 'index')->name('admin.penyewaan');
+        Route::get('/tambah', 'create')->name('admin.penyewaan.tambah');
+        Route::post('/', 'store')->name('admin.penyewaan.simpan');
+        Route::delete('/{id}', 'destroy')->whereNumber('id')->name('admin.penyewaan.hapus');
+    });
+
+    Route::controller(TagihanController::class)->prefix('admin/tagihan')->group(function () {
+        Route::get('/', 'index')->name('admin.tagihan');
+        Route::get('/tambah', 'create')->name('admin.tagihan.tambah');
+        Route::post('/', 'store')->name('admin.tagihan.simpan');
+        Route::patch('/{id}/lunas', 'lunas')->whereNumber('id')->name('admin.tagihan.lunas');
+        Route::delete('/{id}', 'destroy')->whereNumber('id')->name('admin.tagihan.hapus');
+    });
+
+    Route::get('/admin/laporan', [LaporanController::class, 'index'])->name('admin.laporan');
 
     Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 });

@@ -9,11 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('kamar', function (Blueprint $table) {
-            $table->string('foto')->nullable();
-            $table->text('deskripsi')->nullable();
+            $table->unsignedBigInteger('admin_id')->nullable()->after('id');
             // Nomor kamar cukup unik per admin, bukan untuk semua admin
             $table->dropUnique('kamar_nomor_kamar_unique');
             $table->unique(['admin_id', 'nomor_kamar']);
+        });
+
+        Schema::table('penghuni', function (Blueprint $table) {
+            $table->unsignedBigInteger('admin_id')->nullable()->after('id');
         });
     }
 
@@ -22,7 +25,11 @@ return new class extends Migration
         Schema::table('kamar', function (Blueprint $table) {
             $table->dropUnique(['admin_id', 'nomor_kamar']);
             $table->unique('nomor_kamar');
-            $table->dropColumn(['foto', 'deskripsi']);
+            $table->dropColumn(['admin_id']);
+        });
+
+        Schema::table('penghuni', function (Blueprint $table) {
+            $table->dropColumn(['admin_id']);
         });
     }
 };
